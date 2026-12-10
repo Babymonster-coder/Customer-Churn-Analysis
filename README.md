@@ -1,19 +1,25 @@
-# Customer Churn Analysis
+# Customer Churn Analysis & Prediction System
 
-An end-to-end Data Analytics and Machine Learning project to analyze customer churn in the telecommunications industry.
+An end-to-end Data Analytics, Machine Learning, and Web Application project that analyzes customer churn patterns and predicts customers who are likely to leave a telecommunications company.
 
 ## Project Overview
 
-Customer churn occurs when customers stop using a company's services. This project analyzes customer behavior, identifies churn patterns, and builds machine learning models to predict customers who may leave.
+Customer churn occurs when customers stop using a company's products or services.
 
-## Objectives
+This project uses the Telco Customer Churn dataset to understand customer behavior, identify factors associated with churn, build machine learning classification models, and develop an interactive Streamlit application for customer churn prediction.
+
+The project combines data analysis, SQL, Power BI, machine learning, and web application development into one complete workflow.
+
+## Project Objectives
 
 - Analyze customer churn patterns.
 - Identify factors associated with customer churn.
 - Perform data cleaning and exploratory data analysis.
-- Build an interactive Power BI dashboard.
+- Analyze customer data using SQL.
+- Develop an interactive Power BI dashboard.
 - Train and compare machine learning classification models.
-- Provide business recommendations to improve customer retention.
+- Build a web application for single and batch customer predictions.
+- Support data-driven customer retention decisions.
 
 ## Dataset
 
@@ -22,16 +28,19 @@ Customer churn occurs when customers stop using a company's services. This proje
 - Features: 21 columns
 - Target variable: Churn (Yes/No)
 
-## Tools and Technologies
+## Technologies Used
 
-| Tool | Purpose |
+| Technology | Purpose |
 |---|---|
-| Python | Data analysis and machine learning |
-| Pandas, NumPy | Data manipulation |
+| Python | Data analysis and application development |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
 | Matplotlib | Data visualization |
 | Scikit-learn | Machine learning |
+| Joblib | Saving and loading ML models |
 | MySQL | SQL analysis |
 | Power BI | Interactive dashboard |
+| Streamlit | Prediction web application |
 | VS Code | Development environment |
 
 ## Project Workflow
@@ -43,7 +52,9 @@ Customer churn occurs when customers stop using a company's services. This proje
 5. Power BI dashboard development
 6. Machine learning model training
 7. Model evaluation and comparison
-8. Business recommendations
+8. Saving the selected model
+9. Streamlit application development
+10. Single and batch customer churn prediction
 
 ## Key Findings
 
@@ -65,24 +76,100 @@ Three classification models were trained and evaluated.
 
 **Selected model:** Decision Tree, based on the highest F1-score of 61.72%.
 
+The saved model is used by the Streamlit application for making predictions.
+
+## Customer Churn Prediction Web Application
+
+An interactive web application was developed using Streamlit and the trained machine learning model.
+
+### Application Features
+
+- **Single Customer Prediction:** Enter customer information and predict churn.
+- **Batch Prediction:** Upload a CSV file to predict churn for multiple customers.
+- **Prediction Results:** View predicted churn outcomes.
+- **Download Results:** Download batch prediction results as a CSV file.
+- **Clear / Reset:** Clear the current session and start a new prediction round.
+
+### Machine Learning Model Location
+
+The trained model is stored at:
+
+`07_Machine_Learning/saved_models/best_churn_model.pkl`
+
+The application loads the saved model using Joblib.
+
 ## Project Structure
 
 ```text
-Customer-Churn-Analysis/
+customer_churn_app/
+│
 ├── 01_Datasets/
 ├── 02_Python/
 ├── 03_SQL/
 ├── 04_PowerBI/
 ├── 05_Visualization/
 ├── 06_Reports/
+│
 ├── 07_Machine_Learning/
 │   └── saved_models/
-└── README.md
+│       └── best_churn_model.pkl
+│
+├── app.py
+├── app_backup.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── venv/
 ```
+
+## How to Run the Application
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Babymonster-coder/Customer_churn_app.git
+```
+
+### 2. Open the Project Folder
+
+```bash
+cd customer_churn_app
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the Virtual Environment
+
+For Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Run the Streamlit Application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+**Note:** The trained model file must be present at the specified model path for predictions to work. Batch CSV files must contain the expected customer input columns.
 
 ## Visualizations
 
 The project includes:
+
 - Overall churn distribution
 - Churn by contract type
 - Churn by internet service
@@ -102,7 +189,9 @@ The project includes:
 
 ## Conclusion
 
-This project demonstrates the use of Python, SQL, Power BI, and Machine Learning to understand customer churn and support data-driven business decisions.
+This project demonstrates an end-to-end application of Data Analytics and Machine Learning.
+
+It combines Python, SQL, Power BI, Scikit-learn, and Streamlit to analyze customer behavior, identify churn patterns, and develop an interactive customer churn prediction system.
 
 ## Author
 
