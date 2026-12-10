@@ -1,0 +1,46 @@
+Feature,Importance
+categorical__Contract_Month-to-month,0.5608837235197695
+numerical__tenure,0.10447717548743342
+categorical__InternetService_Fiber optic,0.0995540937957688
+numerical__MonthlyCharges,0.07452268562537852
+numerical__TotalCharges,0.030014781967310195
+categorical__Contract_Two year,0.02097423187520393
+categorical__PaymentMethod_Electronic check,0.01997383925797934
+categorical__TechSupport_No,0.01793320428648383
+categorical__StreamingMovies_No,0.015086809786333978
+categorical__OnlineSecurity_No,0.014889645124126298
+categorical__PhoneService_Yes,0.010723800183740497
+categorical__Dependents_Yes,0.005136392331205706
+numerical__SeniorCitizen,0.004840100890411476
+categorical__PaperlessBilling_No,0.004766525273581192
+categorical__PaymentMethod_Mailed check,0.0037062233423808964
+categorical__MultipleLines_No,0.0032606520713090786
+categorical__StreamingTV_Yes,0.0028009289619944297
+categorical__StreamingMovies_Yes,0.0021088258676028146
+categorical__Partner_No,0.001716768240255978
+categorical__TechSupport_Yes,0.0016101693072352761
+categorical__PaymentMethod_Credit card (automatic),0.000632227977369987
+categorical__OnlineBackup_No,0.00038719482712488057
+categorical__PhoneService_No,0.0
+categorical__Partner_Yes,0.0
+categorical__Dependents_No,0.0
+categorical__gender_Female,0.0
+categorical__gender_Male,0.0
+categorical__InternetService_DSL,0.0
+categorical__InternetService_No,0.0
+categorical__TechSupport_No internet service,0.0
+categorical__DeviceProtection_Yes,0.0
+categorical__DeviceProtection_No internet service,0.0
+categorical__DeviceProtection_No,0.0
+categorical__OnlineBackup_No internet service,0.0
+categorical__OnlineBackup_Yes,0.0
+categorical__OnlineSecurity_No internet service,0.0
+categorical__OnlineSecurity_Yes,0.0
+categorical__MultipleLines_No phone service,0.0
+categorical__MultipleLines_Yes,0.0
+categorical__StreamingTV_No,0.0
+categorical__StreamingTV_No internet service,0.0
+categorical__StreamingMovies_No internet service,0.0
+categorical__Contract_One year,0.0
+categorical__PaperlessBilling_Yes,0.0
+categorical__PaymentMethod_Bank transfer (automatic),0.0
