@@ -1,0 +1,11 @@
+
+venv/
+__pycache__/
+.pytest_cache/
+.git/
+.gitignore
+*.pyc
+*.pyo
+*.log
+app_backup.py
+
