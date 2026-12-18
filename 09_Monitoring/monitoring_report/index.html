@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Customer Churn Data Drift Report</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 35px;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        h1, h2 {
+            color: #243b55;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 9px;
+            text-align: left;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Customer Churn - Data Drift Monitoring</h1>
+
+    <p>
+        Comparison of reference data and simulated production data.
+    </p>
+
+    <div class="card">
+
+        <h2>Drift Summary</h2>
+
+        <p>Reference records: 7043</p>
+
+        <p>Production records: 1000</p>
+
+        <p>Total features monitored: 19</p>
+
+        <p>Features with drift: 14</p>
+
+        <img src="drift_summary.png">
+
+    </div>
+
+    <div class="card">
+
+        <h2>Numerical Feature Comparisons</h2>
+
+        <h3>Tenure</h3>
+        <img src="tenure_comparison.png">
+
+        <h3>Monthly Charges</h3>
+        <img src="MonthlyCharges_comparison.png">
+
+        <h3>Total Charges</h3>
+        <img src="TotalCharges_comparison.png">
+
+    </div>
+
+    <div class="card">
+
+        <h2>Detailed Drift Report</h2>
+
+        <table class="dataframe drift-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>feature_type</th>
+      <th>reference_mean</th>
+      <th>production_mean</th>
+      <th>test_statistic</th>
+      <th>p_value</th>
+      <th>drift_detected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>tenure</td>
+      <td>Numerical</td>
+      <td>32.371149</td>
+      <td>9.14700</td>
+      <td>0.544228</td>
+      <td>2.448949e-241</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>TotalCharges</td>
+      <td>Numerical</td>
+      <td>2279.734304</td>
+      <td>552.17600</td>
+      <td>0.396179</td>
+      <td>6.346883e-124</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Contract</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>337.239970</td>
+      <td>5.878562e-74</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>MonthlyCharges</td>
+      <td>Numerical</td>
+      <td>64.761692</td>
+      <td>67.63695</td>
+      <td>0.228454</td>
+      <td>1.317376e-40</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Partner</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>107.254096</td>
+      <td>3.916005e-25</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>DeviceProtection</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>107.058957</td>
+      <td>5.655135e-24</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>OnlineBackup</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>105.525810</td>
+      <td>1.217199e-23</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>OnlineSecurity</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>98.706891</td>
+      <td>3.681892e-22</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>PaymentMethod</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>102.442135</td>
+      <td>4.638007e-22</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>MultipleLines</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>82.287617</td>
+      <td>1.353540e-18</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>StreamingMovies</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>74.425605</td>
+      <td>6.897398e-17</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>StreamingTV</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>68.283341</td>
+      <td>1.487513e-15</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>TechSupport</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>67.865112</td>
+      <td>1.833488e-15</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Dependents</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>25.229641</td>
+      <td>5.089396e-07</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>PaperlessBilling</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.840107</td>
+      <td>3.593662e-01</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>SeniorCitizen</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.725941</td>
+      <td>3.942019e-01</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>PhoneService</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.572256</td>
+      <td>4.493638e-01</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>InternetService</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.123169</td>
+      <td>5.703046e-01</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>gender</td>
+      <td>Categorical</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.001584</td>
+      <td>9.682498e-01</td>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Important Note</h2>
+
+        <p>
+            This demonstration uses simulated production data.
+            Statistical data drift does not automatically mean
+            that model performance has declined.
+        </p>
+
+    </div>
+
+</body>
+</html>
